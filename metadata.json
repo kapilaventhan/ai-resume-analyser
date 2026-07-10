@@ -1,0 +1,6 @@
+{
+  "name": "AI Resume Analyzer",
+  "description": "An AI-powered full-stack resume analysis platform that calculates ATS scores, identifies missing skills, recommends jobs, and provides tailwinded feedback to optimize resume effectiveness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

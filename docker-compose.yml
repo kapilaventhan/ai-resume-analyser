@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # MySQL Database Service
+  database:
+    image: mysql:8.0
+    container_name: resume_analyzer_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secure_pwd
+      MYSQL_DATABASE: resume_analyzer
+      MYSQL_USER: resume_user
+      MYSQL_PASSWORD: resume_secure_pwd
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 10s
+      retries: 5
+
+  # Full-Stack Application Service (React + Java)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume_analyzer_app
+    restart: always
+    ports:
+      - "3000:8080" # Maps port 3000 externally to our application
+    environment:
+      - DB_HOST=database
+      - DB_PORT=3306
+      - DB_NAME=resume_analyzer
+      - DB_USER=resume_user
+      - DB_PASSWORD=resume_secure_pwd
+      - GEMINI_API_KEY=${GEMINI_API_KEY} # Injected from host shell
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
